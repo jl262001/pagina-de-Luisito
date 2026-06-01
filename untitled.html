@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>de luisito</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    color:white;
+    font-family:Arial, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Fondo con brillo rojo */
+body::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:red;
+    border-radius:50%;
+    filter:blur(180px);
+    opacity:0.4;
+    animation:latido 3s infinite;
+}
+
+@keyframes latido{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+.contenedor{
+    position:relative;
+    z-index:2;
+    background:rgba(0,0,0,0.7);
+    border:2px solid #ff0000;
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    width:350px;
+    box-shadow:
+        0 0 10px #ff0000,
+        0 0 20px #ff0000,
+        0 0 40px #ff0000,
+        0 0 80px #ff0000;
+}
+
+h1{
+    color:#ff3b3b;
+    text-shadow:
+        0 0 10px #ff0000,
+        0 0 20px #ff0000,
+        0 0 40px #ff0000;
+    margin-bottom:15px;
+}
+
+p{
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    background:black;
+    border:2px solid red;
+    border-radius:10px;
+    color:white;
+    outline:none;
+    box-shadow:0 0 15px red;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:red;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    box-shadow:
+        0 0 10px red,
+        0 0 20px red,
+        0 0 40px red;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:
+        0 0 20px red,
+        0 0 40px red,
+        0 0 80px red;
+}
+
+#sorpresa{
+    display:none;
+}
+
+.corazon{
+    position:absolute;
+    color:red;
+    text-shadow:
+        0 0 10px red,
+        0 0 20px red,
+        0 0 40px red;
+    animation:subir linear infinite;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor" id="login">
+    <h1>adivina la frase gey</h1>
+
+    <p>Ingresa la clave</p>
+
+    <input type="password" id="clave" placeholder="Escribe aquí">
+
+    <button onclick="verificar()">Entrar</button>
+
+    <p id="mensaje"></p>
+</div>
+
+<div class="contenedor" id="sorpresa">
+    <h1>estoy muy aburrido</h1>
+    <p>
+        te amou<br><br>
+        te la dedico
+        <a href="https://open.spotify.com/intl-es/track/2GHKo6nrSjruvBEQbzD7Fw?si=d189ec6a3a5344b4"
+   target="_blank"
+   style="
+      color:#ff3333;
+      text-decoration:none;
+      font-size:18px;
+      text-shadow:
+         0 0 10px red,
+         0 0 20px red,
+         0 0 40px red;">
+   Haz clic aquí 
+</a>
+</a>
+    </p>
+</div>
+
+<script>
+function verificar(){
+    let clave = document.getElementById("clave").value;
+
+    if(clave === "amo tu tiramisu"){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("sorpresa").style.display = "block";
+    }else{
+        document.getElementById("mensaje").innerHTML =
+        "❌ Clave incorrecta";
+        document.getElementById("mensaje").style.color = "#ff4d4d";
+    }
+}
+
+// Corazones neón flotando
+for(let i=0;i<30;i++){
+    let c = document.createElement("div");
+    c.className = "corazon";
+    c.innerHTML = "❤";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.fontSize = (15 + Math.random()*25) + "px";
+    c.style.animationDuration = (5 + Math.random()*10) + "s";
+    document.body.appendChild(c);
+}
+</script>
